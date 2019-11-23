@@ -2,6 +2,13 @@ The deployment script is intended to be fetched as-needed to deploy a travis-gen
 
 The repo contains a sample .travis.yml file that shows a typical invocation of the deployment script after tests have successfully completed.
 
+The script first pushes the travis-generated docker image to an image repository (currently just hub.docker), gathers the tools it needs, generates a kubernetes manifest from the chart values provided by your app in:
+
+    docker/test-values.yml
+    docker/prod-values.yml
+
+creates a branch on the appropriate flux deployment repository and submits a pull request.
+
 Three [secure environment](https://docs.travis-ci.com/user/environment-variables/) variables are required:
 
     DOCKER_USER: account name for docker up account to push created image
@@ -10,4 +17,5 @@ Three [secure environment](https://docs.travis-ci.com/user/environment-variables
 
 Since the secrets are per-repository, they can't be stored/referenced centrally.
 
+That's about it.
 
