@@ -15,7 +15,7 @@ Three [secure environment](https://docs.travis-ci.com/user/environment-variables
     DOCKER_PASS: password for docker hub account
     GH_AUTH_TOKEN: github user auth token to push deployment branch to private flux repository
 
-Since the secrets are per-repository, they can't be stored/referenced centrally.
+Secrets are encrypted with a private per-repository private key, so they need to be generated and added to each repository's .travis.yml (that is, there's currently no way to store/reference them centrally).
 
 That's about it.
 
