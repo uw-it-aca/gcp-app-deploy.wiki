@@ -1,6 +1,6 @@
 The deployment script is intended to be fetched as-needed to deploy a travis-generated image to UW-IT GCP projects.
 
-The repo contains a sample .travis.yml file that shows a typical invocation of the deployment script after tests have successfully completed.  You should only need to edit your project's .travis.yaml file and add two files containing appropriate helm values to get a working deployment.
+The repo contains a sample [.travis.yml](https://github.com/uw-it-aca/gcp-app-deploy/blob/master/.travis.yml.example) file that shows a typical invocation of the deployment script after tests have successfully completed.  You should only need to edit your project's .travis.yaml file and add two files containing appropriate helm values to get a working deployment.
 
 The script first pushes the travis-generated docker image to an image repository (currently just hub.docker), gathers the tools it needs, generates a kubernetes manifest from the chart values provided by your app in:
 
